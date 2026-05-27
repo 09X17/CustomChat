@@ -1,0 +1,62 @@
+name: CustomChat
+version: '1.5.0'
+main: com.customchat.CustomChat
+api-version: '1.21'
+description: Plugin de chat altamente configurable con soporte para PlaceholderAPI, Nexo, hex, gradientes, tags HTML, hover configurable y items
+author: 09X18
+website: https://github.com/customchat
+
+softdepend:
+  - PlaceholderAPI
+  - Nexo
+
+commands:
+  customchat:
+    description: Comando principal de CustomChat
+    usage: /customchat <reload|help>
+    aliases: [cc, cchat]
+  clearchat:
+    description: Limpia el chat de todos los jugadores
+    usage: /clearchat
+    aliases: [cclear, chatclear]
+  msg:
+    description: Envía un mensaje privado a un jugador
+    usage: /msg <jugador> <mensaje>
+    aliases: [whisper, tell, pm, mensaje]
+  reply:
+    description: Responde al último mensaje privado
+    usage: /reply <mensaje>
+    aliases: [r, responder]
+  mutechat:
+    description: Silencia el chat global
+    usage: /mutechat
+    aliases: [chatmute, silenciar]
+
+permissions:
+  customchat.admin:
+    description: Acceso administrativo al plugin
+    default: op
+  customchat.reload:
+    description: Recargar configuración
+    default: op
+  customchat.clearchat:
+    description: Limpiar el chat
+    default: op
+  customchat.mutechat:
+    description: Silenciar el chat
+    default: op
+  customchat.color:
+    description: Usar colores en el chat
+    default: op
+  customchat.format:
+    description: Usar formato en el chat
+    default: op
+  customchat.bypass:
+    description: Bypass de chat silenciado
+    default: op
+  customchat.msg:
+    description: Enviar mensajes privados
+    default: true
+  customchat.spy:
+    description: Ver mensajes privados de otros
+    default: op

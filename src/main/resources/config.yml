@@ -1,0 +1,384 @@
+# ===========================================
+#    CustomChat - Configuración Principal
+# ===========================================
+
+# FORMATOS SOPORTADOS:
+# 
+# 1. Formato Legacy (& o §):
+#    &c = Rojo, &a = Verde, &b = Aqua, etc.
+#    &l = Bold, &o = Italic, &n = Underline
+#    Ejemplo: "&c&lTexto rojo bold"
+#
+# 2. Colores Hex (#hex):
+#    #ff5555 = Rojo
+#    &#ff5555 = Rojo (con ampersand)
+#    Ejemplo: "#ff5555Texto rojo hex"
+#
+# 3. Gradientes (<gradient:#hex1:#hex2>):
+#    <gradient:#ff5555:#55ff55>Texto degradado</gradient>
+#    <gradient:#ff5555:#5555ff:#55ff55>Tres colores</gradient>
+#
+# 4. Tags HTML:
+#    <bold>Texto bold</bold>
+#    <italic>Texto italic</italic>
+#    <underlined>Texto subrayado</underlined>
+#    <strikethrough>Texto tachado</strikethrough>
+#    <obfuscated>Texto obfuscado</obfuscated>
+#    <color:#ff5555>Texto con color</color>
+#    <reset>
+#
+# 5. PlaceholderAPI:
+#    %player_name%, %player_health%, etc.
+#    %luckperms_prefix%, %vault_eco_balance%, etc.
+#
+# 6. Nexo Items [ITEM]:
+#    Escribe [ITEM] en el chat con un item en la mano
+#    Muestra el item con tooltip incluyendo:
+#    - Nexo Item ID (ej: myplugin:sword_fire)
+#    - Custom Model Data
+#    - Lore, Durabilidad, Encantamientos
+#    Los items de Nexo se muestran en color púrpura
+
+# ===========================================
+#    HOVER CONFIGURABLE
+# ===========================================
+# Placeholders disponibles para hovers:
+# 
+# Para hover de NICK (al pasar mouse sobre nombre):
+#   {player} - Nombre del jugador
+#   {displayname} - Nombre para mostrar
+#   {group} - Grupo/rango del jugador
+#   {health} - Salud actual
+#   {max_health} - Salud máxima
+#   {level} - Nivel de experiencia
+#   {ping} - Ping del jugador
+#   {world} - Mundo actual
+#   {online} - Jugadores online
+#   {max} - Máximo de jugadores
+#   Cualquier placeholder de PlaceholderAPI
+#
+# Para hover de ITEMS:
+#   {item_name} - Nombre del item
+#   {material} - Tipo de material
+#   {amount} - Cantidad
+#   {custom_model_data} - Custom Model Data
+#   {durability} - Durabilidad actual
+#   {max_durability} - Durabilidad máxima
+#   {nexo_id} - ID de Nexo (solo items Nexo)
+#   {lore} - Lore del item
+
+# Configuración general del plugin
+general:
+  # Prefix para mensajes del plugin
+  prefix: "&8[&6CustomChat&8] "
+  # idioma del plugin (en/es)
+  language: "es"
+  # Debug mode
+  debug: false
+
+# Configuración del formato de chat
+chat:
+  # Habilitar formato de chat personalizado
+  enabled: true
+  # Formato global del chat
+  # Placeholders disponibles:
+  # {player} - Nombre del jugador
+  # {displayname} - Nombre para mostrar
+  # {world} - Mundo del jugador
+  # {message} - Mensaje del jugador
+  # {prefix} - Prefix del jugador (LuckPerms, etc)
+  # {suffix} - Suffix del jugador
+  # {group} - Grupo del jugador
+  # {health} - Salud del jugador
+  # {level} - Nivel de experiencia
+  # {ping} - Ping del jugador
+  # {time} - Hora actual
+  # {date} - Fecha actual
+  # Cualquier placeholder de PlaceholderAPI
+  format: "%effectos_luckperms_prefix%%effectos_hex%{player} &7› %effectos_hex%{message}"
+  
+  # Ejemplos de formatos avanzados:
+  # format: "<gradient:#ff5555:#ffaa00>{prefix}</gradient>&7{player}&f: &f{message}"
+  # format: "<bold><color:#55ff55>{prefix}</color></bold>&7{player}&f: #aaaaaa{message}"
+  # format: "&#ff5555{prefix} &7{player}&f: <italic>{message}</italic>"
+  
+  # Formato para mensajes privados
+  private-message:
+    # Formato del mensaje para el emisor
+    sender-format: "&8[&7Tú &f→ &7{target}&8] &f{message}"
+    # Formato del mensaje para el receptor
+    receiver-format: "&8[&7{sender} &f→ &7Tú&8] &f{message}"
+    # Formato para spy (staff que ve mensajes privados)
+    spy-format: "&8[&cSPY &7{sender} &f→ &7{target}&8] &f{message}"
+
+  # ===========================================
+  #    HOVER DEL NICK DEL JUGADOR
+  # ===========================================
+  # Hover que aparece al pasar el mouse sobre el nombre en el chat
+  player-hover:
+    # Habilitar hover en el nick
+    enabled: true
+    # Líneas del hover (cada línea es un elemento de la lista)
+    # Usa "" para líneas vacías
+    # Soporta todos los formatos de color y placeholders
+    lines:
+      - "&6✦ &e{player} &6✦"
+      - ""
+      - "&7Rango: &f{group}"
+      - "&7Vida: &c{health}&7/&c{max_health}"
+      - "&7Nivel: &a{level}"
+      - "&7Ping: &b{ping}ms"
+      - ""
+      - "&7Mundo: &d{world}"
+      - "&7Online: &a{online}&7/&a{max}"
+
+  # ===========================================
+  #    HOVER DE ITEMS [ITEM]
+  # ===========================================
+  # Hover que aparece al pasar el mouse sobre [ITEM] en el chat
+  item-hover:
+    # Habilitar hover en items
+    enabled: true
+    # Líneas del hover (cada línea es un elemento de la lista)
+    # Usa "" para líneas vacías
+    # Soporta todos los formatos de color
+    #
+    # Placeholders disponibles para items:
+    #   {item_name} - Nombre del item
+    #   {material} - Tipo de material (DIAMOND_SWORD, etc)
+    #   {material_formatted} - Material formateado (Diamond Sword)
+    #   {amount} - Cantidad
+    #   {custom_model_data} - Custom Model Data (solo si existe)
+    #   {durability} - Durabilidad actual
+    #   {max_durability} - Durabilidad máxima
+    #   {durability_percent} - Porcentaje de durabilidad
+    #   {nexo_id} - ID de Nexo (solo items Nexo, vacío si no es Nexo)
+    #   {lore} - Lore completo del item (cada línea separada por \n)
+    #   {enchants} - Lista de encantamientos
+    #   {is_nexo} - "true" si es item Nexo, "false" si no
+    #
+    # NOTA: Para mostrar contenido solo si es Nexo, usa el tag:
+    #   <if_nexo>texto solo para items nexo</if_nexo>
+    # Para mostrar contenido solo si NO es Nexo:
+    #   <if_not_nexo>texto solo para items normales</if_not_nexo>
+    # Para mostrar contenido solo si tiene Custom Model Data:
+    #   <if_custom_model_data>texto si tiene CMD</if_custom_model_data>
+    # Para mostrar contenido solo si tiene lore:
+    #   <if_lore>texto si tiene lore</if_lore>
+    # Para mostrar contenido solo si tiene encantamientos:
+    #   <if_enchants>texto si tiene enchants</if_enchants>
+    # Para mostrar contenido solo si tiene durabilidad:
+    #   <if_durability>texto si tiene durabilidad</if_durability>
+    #
+    lines:
+      - "<if_nexo><gradient:#1b512d:#2a7f62:#9ae19d><b><u>ITEM CUSTOM</gradient></if_nexo>"
+      - "<if_not_nexo>&b✦ Item ✦</if_not_nexo>"
+      - "&f{item_name}"
+      - ""
+      - "<if_nexo>&7Nexo ID: &d{nexo_id}</if_nexo>"
+      - "&7Material: &e{material_formatted}"
+      - "<if_amount>&7Cantidad: &e{amount}</if_amount>"
+      - "<if_custom_model_data>&7Custom Model Data: &a{custom_model_data}</if_custom_model_data>"
+      - ""
+      - "<if_lore>&8─── Lore ───"
+      - "{lore}</if_lore>"
+      - ""
+      - "<if_durability>&7Durabilidad: &c{durability}&7/&c{max_durability}</if_durability>"
+      - ""
+      - "<if_enchants>&8─── Encantamientos ───"
+      - "{enchants}</if_enchants>"
+      - ""
+      - "<if_nexo>&5Proveído por Nexo</if_nexo>"
+      - "<if_not_nexo>&8{material}</if_not_nexo>"
+
+# Sistema de rangos/grupos
+ranks:
+  # Habilitar sistema de rangos
+  enabled: false
+  # Rangos definidos (nombre: config)
+  # El plugin buscará el primer rango que coincida con los permisos del jugador
+  groups:
+    owner:
+      # Permiso requerido para este rango
+      permission: "customchat.rank.owner"
+      # Prefix del rango
+      prefix: "&4&l[Owner] "
+      # Color del nombre
+      name-color: "&c"
+      # Color del mensaje
+      message-color: "&f"
+      # Prioridad (mayor número = mayor prioridad)
+      priority: 100
+    admin:
+      permission: "customchat.rank.admin"
+      prefix: "&c&l[Admin] "
+      name-color: "&c"
+      message-color: "&f"
+      priority: 90
+    mod:
+      permission: "customchat.rank.mod"
+      prefix: "&e&l[Mod] "
+      name-color: "&e"
+      message-color: "&f"
+      priority: 80
+    vip:
+      permission: "customchat.rank.vip"
+      prefix: "&6&l[VIP] "
+      name-color: "&6"
+      message-color: "&f"
+      priority: 70
+    player:
+      permission: "customchat.rank.player"
+      prefix: "&7[Player] "
+      name-color: "&7"
+      message-color: "&f"
+      priority: 0
+
+# Configuración de colores y formato
+formatting:
+  # Carácter de color (usa & o §)
+  color-char: "&"
+  # Habilitar códigos de color para todos
+  color-enabled: true
+  # Habilitar formato bold
+  bold-enabled: true
+  # Habilitar formato italic
+  italic-enabled: true
+  # Habilitar formato underline
+  underline-enabled: true
+  # Habilitar formato strikethrough
+  strikethrough-enabled: true
+  # Habilitar formato magic (obfuscated)
+  magic-enabled: false
+  # Requerir permiso para usar colores
+  require-permission: true
+  # Permiso para usar colores
+  color-permission: "customchat.color"
+  # Permiso para usar formato
+  format-permission: "customchat.format"
+
+# Sistema anti-spam
+anti-spam:
+  # Habilitar anti-spam
+  enabled: true
+  # Tiempo de cooldown en segundos
+  cooldown: 3
+  # Mensaje de cooldown
+  cooldown-message: "&cEspera {time} segundos antes de enviar otro mensaje."
+  # Máximo de mensajes repetidos
+  max-duplicates: 3
+  # Mensaje de duplicado
+  duplicate-message: "&cNo envíes mensajes repetidos."
+
+# Sistema de palabras prohibidas
+filter:
+  # Habilitar filtro de palabras
+  enabled: true
+  # Lista de palabras prohibidas
+  blocked-words:
+    - "palabra1"
+    - "palabra2"
+  # Acción al detectar palabra prohibida (block/replace/notify)
+  action: "replace"
+  # Reemplazo para palabras prohibidas
+  replacement: "***"
+  # Mensaje al jugador
+  message: "&cTu mensaje contiene palabras prohibidas."
+  # Notificar a admins
+  notify-admins: true
+
+# Configuración de join/leave messages
+join-leave:
+  # Habilitar mensajes de join
+  join-enabled: true
+  # Formato de join
+  join-format: "&a+ &7{player} se ha unido al servidor &8[&7{online}/{max}&8]"
+  
+  # Hover al pasar el mouse sobre el mensaje de join
+  join-hover:
+    enabled: true
+    lines:
+      - "&6✦ &e{player} &6✦"
+      - ""
+      - "&7Rango: &f{group}"
+      - "&7Mundo: &f{world}"
+      - "&7Ping: &f{ping}ms"
+      - ""
+      - "&7Jugadores online: &a{online}/{max}"
+  
+  # Habilitar mensajes de leave
+  leave-enabled: true
+  # Formato de leave
+  leave-format: "&c- &7{player} ha abandonado el servidor"
+  
+  # Hover para leave
+  leave-hover:
+    enabled: true
+    lines:
+      - "&6✦ &e{player} &6✦"
+      - ""
+      - "&7Rango: &f{group}"
+  
+  # Mensaje de primera vez
+  first-join-enabled: true
+  first-join-format: "&6★ &e{player} &7ha entrado por primera vez &6★"
+  
+  # Configuración de visibilidad por grupos
+  visibility:
+    enabled: false
+    mode: "whitelist"
+    join-groups:
+      - "default"
+      - "vip"
+      - "admin"
+    leave-groups:
+      - "default"
+      - "vip"
+      - "admin"
+    staff-always-see: true
+    staff-permission: "customchat.staff"
+
+# Configuración de anuncios automáticos
+announcements:
+  # Habilitar anuncios
+  enabled: false
+  # Intervalo en minutos
+  interval: 5
+  # Modo de anuncio (sequential/random)
+  mode: "sequential"
+  # Lista de anuncios
+  messages:
+    - "&6¡Bienvenido al servidor!"
+    - "&eRecuerda leer las reglas."
+    - "&aÚnete a nuestro Discord."
+
+# Integración con otros plugins
+integrations:
+  # PlaceholderAPI
+  placeholderapi:
+    enabled: true
+  # LuckPerms
+  luckperms:
+    enabled: true
+    use-prefix: true
+    use-suffix: true
+    use-primary-group: true
+  # Vault
+  vault:
+    enabled: true
+    use-prefix: true
+    use-suffix: true
+
+# Configuración de mensajes del sistema
+messages:
+  reload: "&aConfiguración recargada correctamente."
+  no-permission: "&cNo tienes permiso para hacer esto."
+  player-only: "&cEste comando solo puede ser ejecutado por jugadores."
+  player-not-found: "&cJugador no encontrado."
+  chat-cleared: "&aChat limpiado por &7{player}&a."
+  chat-muted: "&cEl chat ha sido silenciado por &7{player}&c."
+  chat-unmuted: "&aEl chat ha sido desilenciado por &7{player}&a."
+  already-muted: "&cEl chat ya está silenciado."
+  not-muted: "&cEl chat no está silenciado."
+  cooldown-message: "&cEspera {time} segundos antes de enviar otro mensaje."
+  duplicate-message: "&cNo envíes mensajes repetidos."
